@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sesiones de canalización online en español con Ailin Awen: péndulo, cartas, sabiduría druida y tradición comechingona.">
+<title>Ailin Awen Bosque Crepúsculo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* Layout: Bosque al atardecer: los colores del cielo de sus fotos, azul pizarra de las nubes y el ámbar del horizonte. Diseño oscuro a propósito. */
+:root{
+  --bg:#232a33;
+  --surface:#2c3440;
+  --strip:#303947;
+  --on-strip:#ecebe6;
+  --on-strip-muted:#b7bdc6;
+  --strip-mark:#e9c98f;
+  --text:#ecebe6;
+  --muted:#b4bac3;
+  --accent:#ebcd95;
+  --deco:#e0bd7c;
+  --eyebrow:#a9c0d8;
+  --line:rgba(236,235,230,.14);
+  --btn-bg:#e9c98f;
+  --btn-fg:#1e242c;
+  --btn-hover:#f3d9a8;
+  --ghost-border:rgba(236,235,230,.3);
+  --quote-border:rgba(236,235,230,.26);
+  --glow:rgba(233,201,143,.28);
+  --strip-btn-bg:#e9c98f;
+  --strip-btn-fg:#1e242c;
+  --hero-glow:radial-gradient(ellipse 70% 80% at 80% 100%, rgba(233,201,143,.16), transparent 70%);
+  --display:"Marcellus","Cormorant Garamond",Georgia,serif;
+  --body:"Mulish","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+.wrap{max-width:70rem;margin:0 auto;padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--deco);outline-offset:3px}
+p{margin:0 0 1rem}
+.ph{border-bottom:1px dashed currentColor}
+
+.note{border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.note .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding-block:.55rem}
+.note b{color:var(--accent);font-weight:700}
+
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
+.logo{font-family:var(--display);font-size:1.6rem;letter-spacing:.05em;text-decoration:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font-weight:700;text-decoration:none;font-size:1rem;line-height:1.2;transition:background .2s}
+.btn:hover{background:var(--btn-hover)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--ghost-border)}
+.btn.ghost:hover{border-color:var(--deco)}
+.btn.small{padding:.55rem 1.05rem;font-size:.9375rem}
+
+.hero{background:var(--hero-glow)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:3rem;align-items:center;padding-block:2.5rem 4rem}
+.eyebrow{font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.1;margin:.9rem 0 1.4rem;text-wrap:balance}
+.lead{font-size:1.1875rem;color:var(--muted);max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.photo-arch{margin:0;justify-self:center;width:100%;max-width:340px;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;overflow:hidden;border:1px solid var(--deco);position:relative;box-shadow:0 0 60px -10px var(--glow)}
+.photo-arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.awen{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);width:58px;height:58px;color:#dcc27c}
+.wide{margin:2rem 0 0}
+.wide img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:62% 45%;border-radius:6px}
+.wide figcaption{margin-top:.5rem;font-size:.8125rem;color:var(--muted)}
+.vista{position:relative;margin:0}
+.vista img{display:block;width:100%;height:clamp(280px,40vw,540px);object-fit:cover;object-position:62% 42%}
+.vista::before,.vista::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.vista::before{top:0;height:28%;background:linear-gradient(to bottom,var(--bg),rgba(35,42,51,0))}
+.vista::after{bottom:0;height:60%;background:linear-gradient(to top,var(--bg) 6%,rgba(35,42,51,0))}
+.vista figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1}
+.vista-line{font-family:var(--display);font-size:clamp(1.7rem,3.8vw,2.8rem);line-height:1.15;color:var(--text);margin:0 0 2.25rem calc(12rem + 2.5rem);max-width:20ch;text-wrap:balance}
+.vista-line span{display:block;margin-top:.6rem;font-family:var(--body);font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:var(--eyebrow);font-weight:700}
+@media (max-width:820px){.vista-line{margin-left:0;margin-bottom:1.5rem}}
+
+.ogham{border-block:1px solid var(--line);background:var(--strip);color:var(--on-strip)}
+.ogham .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding-block:1.1rem}
+.ogham svg{color:var(--strip-mark);width:240px;max-width:100%;height:auto}
+.ogham p{margin:0;font-size:.875rem;color:var(--on-strip-muted)}
+
+.block .wrap{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2.5rem;padding-block:4.5rem}
+.block + .block{border-top:1px solid var(--line)}
+.rail{font-family:var(--display);color:var(--accent);font-size:1.0625rem;letter-spacing:.08em;padding-top:.4rem}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.75rem,3.3vw,2.45rem);line-height:1.2;margin:0 0 1.6rem;text-wrap:balance}
+h3{font-family:var(--display);font-weight:400;margin:0}
+.content{max-width:44rem;min-width:0}
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.95rem}
+.list li{display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:.8rem;align-items:start}
+.list li::before{content:"";width:.5rem;height:.5rem;margin-top:.6rem;border:1.5px solid var(--deco);transform:rotate(45deg)}
+
+.lines{list-style:none;margin:0;padding:0}
+.lines li{padding-block:1rem;border-top:1px solid var(--line);font-family:var(--display);font-size:1.3rem;line-height:1.35}
+.lines li:last-child{border-bottom:1px solid var(--line)}
+
+.step{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding-block:1.3rem;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step h3{color:var(--accent);font-size:1.25rem}
+.step p{margin:0;color:var(--muted)}
+.meta{color:var(--eyebrow);font-weight:600;margin-bottom:1.25rem}
+
+.creds{list-style:none;padding:0;margin:1.75rem 0 0;display:grid;gap:.6rem}
+.creds li{padding-left:1.4rem;position:relative}
+.creds li::before{content:"";position:absolute;left:0;top:.8rem;width:.8rem;height:1px;background:var(--deco)}
+
+.offer{background:var(--surface);border:1px solid var(--deco);border-radius:6px;padding:clamp(1.4rem,4vw,2.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem}
+.offer h2{margin-bottom:.75rem}
+.offer ul{margin:1rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:.55rem;border-bottom:1px solid var(--line)}
+.price strong{font-family:var(--display);font-weight:400;font-size:2.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.when{margin:1.5rem 0 .5rem;font-weight:700}
+.times{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.times td{padding:.3rem 0}
+.times td:last-child{text-align:right;color:var(--text)}
+.fine{font-size:.8125rem;color:var(--muted)}
+#tu-hora{margin:.75rem 0 0;color:var(--eyebrow);font-weight:700}
+.offer .btn{margin-top:1.5rem;width:100%}
+
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:3rem}
+.also div{border-top:1px solid var(--deco);padding-top:1rem}
+.also h3{font-size:1.2rem;margin-bottom:.4rem}
+.also p{color:var(--muted);font-size:.9375rem;margin-bottom:.4rem}
+.also-title{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.6vw,1.75rem);margin:3rem 0 .4rem}
+.also-lead{color:var(--muted);margin:0}
+.also-lead + .also{margin-top:1.5rem}
+
+.quotes{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.quote.real{grid-column:1/-1;margin:0;border:1px solid var(--deco);background:var(--surface);color:var(--text);padding:clamp(1.4rem,4vw,2.25rem)}
+.quote.real blockquote{margin:0;font-family:var(--display);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.5;max-width:52rem}
+.quote.real figcaption{margin-top:1.25rem;font-size:.9375rem;color:var(--muted)}
+.quote.real figcaption strong{color:var(--accent);font-weight:700}
+.quote.real .pull{margin:0 0 1.1rem;font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.4;color:var(--accent);max-width:40rem}
+.quote.long blockquote{font-family:var(--body);font-size:1rem;line-height:1.7;color:var(--muted)}
+.quote.long blockquote p{margin:0 0 .85rem}
+.quote.long blockquote p:last-child{margin-bottom:0}
+.quote .from{margin:0 0 .6rem;font-size:.875rem;font-weight:700;color:var(--eyebrow)}
+.quote.teacher{margin-top:2rem}
+.quote{border:1px dashed var(--quote-border);border-radius:6px;padding:1.25rem;color:var(--muted);font-size:.9375rem}
+.quote span{display:block;font-family:var(--display);color:var(--accent);font-size:2.2rem;line-height:1}
+
+.reserve{background:var(--strip);color:var(--on-strip)}
+.reserve .rail{color:var(--strip-mark)}
+.reserve .btn{background:var(--strip-btn-bg);color:var(--strip-btn-fg)}
+.reserve .btn:hover{filter:brightness(1.07)}
+.contact{display:grid;gap:.4rem;margin:1.5rem 0 2rem;font-variant-numeric:tabular-nums}
+
+.foot{border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+.foot .wrap{padding-block:2.5rem;display:grid;gap:.75rem;max-width:70rem}
+.foot p{max-width:46rem;margin:0}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.5rem;padding-block:1.5rem 3rem}
+  .photo-arch{max-width:250px;justify-self:start}
+  .block .wrap{grid-template-columns:1fr;gap:.75rem;padding-block:3.25rem}
+  .offer{grid-template-columns:1fr;gap:1.5rem}
+  .also,.quotes{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:.3rem}
+}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap"><span><b>Variación de Bosque 3 de 3 · Crepúsculo</b></span><span>Textos y datos provisorios. Lo subrayado con puntos falta confirmar.</span></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio">Ailin Awen</a>
+  <a class="btn small" href="https://wa.me/420737963454?text=Hola%20Ailin%2C%20quiero%20reservar%20una%20sesi%C3%B3n." target="_blank" rel="noopener">Reservar</a>
+</div></header>
+
+<main id="inicio">
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="eyebrow">Consultora espiritual · Sesiones online en español</p>
+      <h1>Entiende lo que te pasa y descubre cómo resolverlo.</h1>
+      <p class="lead">Sesiones de canalización con péndulo y cartas, guiadas por la sabiduría druida y la tradición comechingona. En español, estés donde estés.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/420737963454?text=Hola%20Ailin%2C%20quiero%20reservar%20una%20sesi%C3%B3n." target="_blank" rel="noopener">Reserva tu sesión</a>
+        <a class="btn ghost" href="#sesion">Cómo es una sesión</a>
+      </div>
+    </div>
+    <figure class="photo-arch">
+    <img src="img/vale-sierra-vertical.webp" alt="Valeria meditando en lo alto de una sierra, a contraluz del atardecer" width="900" height="1200">
+    <svg class="awen" viewBox="0 0 200 200" role="img" aria-label="Símbolo del Awen: tres puntos y tres rayos dentro de tres círculos">
+      <g fill="none" stroke="currentColor">
+        <circle cx="100" cy="100" r="94" stroke-width="2"/>
+        <circle cx="100" cy="100" r="84" stroke-width="1.2" opacity=".7"/>
+        <circle cx="100" cy="100" r="74" stroke-width="1" opacity=".5"/>
+        <g stroke-width="7" stroke-linecap="round">
+          <line x1="100" y1="78" x2="100" y2="150"/>
+          <line x1="82" y1="80" x2="64" y2="146"/>
+          <line x1="118" y1="80" x2="136" y2="146"/>
+        </g>
+      </g>
+      <g fill="currentColor">
+        <circle cx="78" cy="62" r="6"/>
+        <circle cx="100" cy="55" r="6"/>
+        <circle cx="122" cy="62" r="6"/>
+      </g>
+    </svg>
+    </figure>
+  </div></section>
+
+  <div class="ogham"><div class="wrap">
+    <svg viewBox="0 0 280 56" role="img" aria-label="La palabra Ailin escrita en alfabeto ogam">
+      <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="6" y1="28" x2="274" y2="28" stroke-width="1.5"/>
+        <line x1="30" y1="20" x2="30" y2="36"/>
+        <line x1="58" y1="20" x2="58" y2="36"/><line x1="65" y1="20" x2="65" y2="36"/><line x1="72" y1="20" x2="72" y2="36"/><line x1="79" y1="20" x2="79" y2="36"/><line x1="86" y1="20" x2="86" y2="36"/>
+        <line x1="114" y1="28" x2="114" y2="48"/><line x1="121" y1="28" x2="121" y2="48"/>
+        <line x1="150" y1="20" x2="150" y2="36"/><line x1="157" y1="20" x2="157" y2="36"/><line x1="164" y1="20" x2="164" y2="36"/><line x1="171" y1="20" x2="171" y2="36"/><line x1="178" y1="20" x2="178" y2="36"/>
+        <line x1="206" y1="28" x2="206" y2="48"/><line x1="213" y1="28" x2="213" y2="48"/><line x1="220" y1="28" x2="220" y2="48"/><line x1="227" y1="28" x2="227" y2="48"/><line x1="234" y1="28" x2="234" y2="48"/>
+      </g>
+    </svg>
+    <p>Ailin, escrito en ogam, el alfabeto de los antiguos celtas.</p>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <div class="rail">Para quién</div>
+    <div class="content">
+      <h2>Esta sesión es para ti si…</h2>
+      <ul class="list">
+        <li>Algo se repite en tu vida y no sabes por qué.</li>
+        <li>Tienes un problema y quieres entender de dónde viene.</li>
+        <li>Tienes que tomar una decisión y necesitas otra mirada.</li>
+        <li>Ya buscaste respuestas por tu cuenta o en terapia, y quieres mirar también desde lo espiritual.</li>
+        <li>Necesitas que alguien te escuche sin juzgarte.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="rail">Lo que te llevas</div>
+    <div class="content">
+      <h2>Sales de la sesión con respuestas y un plan.</h2>
+      <ul class="lines">
+        <li>Respuestas a tus preguntas.</li>
+        <li>El porqué de lo que estás viviendo.</li>
+        <li>Un plan concreto: qué hacer, cómo y cuándo.</li>
+        <li>Alivio, calma y energía renovada.</li>
+        <li>La certeza de contar con tus guías y ancestros.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="block" id="sesion"><div class="wrap">
+    <div class="rail">La sesión</div>
+    <div class="content">
+      <h2>Cómo es una sesión</h2>
+      <p class="meta">60 minutos por videollamada</p>
+      <div class="step"><h3>Antes</h3><p>Me envías tu nombre completo, tu fecha de nacimiento y, en pocas líneas, qué te preocupa. Preparo tu lectura con numerología, astrología y canalización.</p></div>
+      <div class="step"><h3>Durante</h3><p>Te escucho y te comparto lo que percibo. Trabajamos tus preguntas con el péndulo y las cartas.</p></div>
+      <div class="step"><h3>Al cierre</h3><p>Te llevas un resumen y un plan concreto. Si hace falta, te sugiero una limpieza energética guiada.</p></div>
+    </div>
+  </div></section>
+
+  <figure class="vista">
+    <img src="img/vale-sierra-horizontal.webp" alt="Valeria meditando sobre unas rocas en lo alto de una sierra, con el sol bajo a la izquierda" width="1600" height="1200" loading="lazy">
+    <figcaption><div class="wrap"><p class="vista-line">Entre lo místico y lo terrenal.<span>Meditación al atardecer</span></p></div></figcaption>
+  </figure>
+
+  <section class="block"><div class="wrap">
+    <div class="rail">Sobre mí</div>
+    <div class="content">
+      <h2>Soy Valeria. Mi nombre espiritual es Ailin.</h2>
+      <p>Recibí el nombre Ailin en Yam Haru, Argentina, donde conocí la filosofía ancestral de la comunidad comechingona. Soy miembro de la Orden de Bardos, Ovados y Druidas. Awen es la palabra druida para la inspiración sagrada. En cada sesión uno las dos tradiciones.</p>
+      <p>Vivo en República Checa y atiendo online en español, con calidez, palabras simples y sin juicios.</p>
+      <ul class="creds">
+        <li>Miembro de la Orden de Bardos, Ovados y Druidas (OBOD, Reino Unido)</li>
+        <li>Instructora de yoga certificada por la Federación Europea de Yoga</li>
+        <li>Formada en el sistema Mankumara</li>
+      </ul>
+      <figure class="quote real teacher"><p class="from">De su maestra</p><span>“</span><blockquote>Valeria, una alumna destacada, que rindió con honores por su capacidad, su perseverancia y, sobre todo, su conciencia y responsabilidad ante una metodología como Mankumara, que armoniza y regenera la energía vital. Gracias, Valeria, por tu compromiso y entrega.</blockquote><figcaption><strong>Lili</strong> · Curaca comechingona y creadora del sistema Mankumara</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="rail">La sesión de entrada</div>
+    <div class="content" style="max-width:none">
+      <div class="offer">
+        <div>
+          <h2>Sesión Origen</h2>
+          <p>Canalización con péndulo y cartas para encontrar el origen de lo que te pasa y tu próximo paso.</p>
+          <ul>
+            <li>60 minutos por videollamada</li>
+            <li>Resumen y plan concreto al final</li>
+            <li>Pago por adelantado, te envío los datos al confirmar</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price"><span>Sesión de 60 minutos, online</span><strong>60 €</strong></div>
+                    <a class="btn" href="https://wa.me/420737963454?text=Hola%20Ailin%2C%20quiero%20reservar%20una%20Sesi%C3%B3n%20Origen." target="_blank" rel="noopener">Reserva tu Sesión Origen</a>
+        </div>
+      </div>
+      <h3 class="also-title">Otros servicios</h3>
+      <p class="also-lead">Escríbeme por WhatsApp para saber precios y disponibilidad.</p>
+      <div class="also">
+        <div><h3>Limpieza energética guiada</h3><p>Online. Te guío paso a paso con visualizaciones, meditación y cristales para soltar lo que te pesa y renovar tu energía. Antes de la sesión te digo qué cristales vas a necesitar.</p></div>
+        <div><h3>Meditación guiada</h3><p>Online, 30 minutos. Una pausa guiada para calmar la mente y volver a tu centro. Si atraviesas un momento de mucho estrés, te recomiendo una por semana.</p></div>
+        <div><h3>Mankumara</h3><p>Presencial en República Checa, 1 hora y 30 minutos. Armonización de la energía vital con cristales y sonido, con el sistema que creó Lili, mi maestra.</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="rail">Testimonios</div>
+    <div class="content" style="max-width:none">
+      <h2>Lo que dicen quienes ya me consultaron</h2>
+      <div class="quotes">
+        <figure class="quote real long"><span>“</span><p class="pull">Los mensajes que iban saliendo eran increíblemente acertados con la realidad que estaba viviendo.</p><blockquote><p>Paso por aquí para dejar mi testimonio sobre mi experiencia enriquecedora de la mano de Vale. No soy frecuente de hacer estas cosas y, siendo totalmente sincera, por momentos incrédula al respecto. Pero al ir transitando mi lectura con las tablitas druidas, por momentos en conjunto con el péndulo, y luego con las cartas de dragones, los mensajes que iban saliendo eran increíblemente acertados con la realidad que estaba viviendo. También tuve el placer de que me armonice el campo áurico con Mankumara. Es mágico sentir cada vibración y energía que envuelve mi ser.</p><p>Recomiendo hacer la experiencia no solo por la claridad de las reflexiones que dejan los mensajes, sino por la calidez, amabilidad y excelente formación de mi querida amiga Vale.</p></blockquote><figcaption><strong>Eugenia</strong> · Argentina</figcaption></figure>
+        <figure class="quote real"><span>“</span><blockquote>Me encontraba angustiada por una situación de quiebre familiar y con problemas a nivel laboral. Necesitaba claridad, consejos y acompañamiento espiritual para tomar decisiones importantes. Lo que Ailin logró fue darme claridad, tranquilidad y paz: que todo, a su tiempo, se acomodaría. Sus palabras y su magia ancestral me sanaron y me guiaron hacia la claridad del alma y del corazón. Gracias, Ailin.</blockquote><figcaption><strong>Sandra</strong> · Caseros, Argentina</figcaption></figure>
+        <figure class="quote real long"><span>“</span><p class="pull">Me transmitió una profunda sensación de paz, serenidad y confianza en el futuro.</p><blockquote><p>Siempre he creído que hay personas que llegan a nuestras vidas por alguna razón y que ciertas coincidencias no son más que pequeños encuentros con el destino. Así fue como conocí a Valeria durante un viaje a la República Checa, en uno de los momentos emocionalmente más difíciles de mi vida.</p><p>A través de sus conocimientos y sus lecturas ancestrales, me brindó orientación y consejos muy valiosos, tanto en lo personal como en lo familiar. Pero, sobre todo, me transmitió una profunda sensación de paz, serenidad y confianza en el futuro.</p><p>Su sensibilidad, su empatía y su manera tan especial de interpretar aquello que muchas veces nosotros mismos no logramos comprender me ayudaron a mirar mis circunstancias desde otra perspectiva y a afrontar ese momento con mayor fortaleza.</p><p>De aquella experiencia no solo me llevé una maravillosa enseñanza, sino también una hermosa amistad que perdura a pesar del tiempo y la distancia.</p><p>Gracias por compartir tus conocimientos con tanta sensibilidad, generosidad y amor.</p></blockquote><figcaption><strong>Odalkys Chaviano</strong> · Florida, Estados Unidos</figcaption></figure>
+        
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block reserve" id="reserva"><div class="wrap">
+    <div class="rail">Reserva</div>
+    <div class="content">
+      <h2>Reserva tu sesión</h2>
+      <p>Escríbeme por WhatsApp con tu nombre y el día que prefieres. Te confirmo el horario y te envío los datos de pago.</p>
+      <div class="contact">
+        <span>WhatsApp: +420 737 963 454</span>
+        <span>Instagram: <span class="ph">@ailinawen</span></span>
+      </div>
+      <a class="btn" href="https://wa.me/420737963454?text=Hola%20Ailin%2C%20quiero%20reservar%20una%20Sesi%C3%B3n%20Origen." rel="noopener">Escríbeme por WhatsApp</a>
+    </div>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Mis sesiones son un acompañamiento espiritual. No reemplazan la atención médica ni psicológica. Si tienes un síntoma físico, te sugiero también consultar a un médico.</p>
+  <p>© 2026 Ailin Awen · Valeria Vyhnalek</p>
+</div></footer>
+
+<script>
+(function(){try{
+  var el=document.getElementById('tu-hora'); if(!el) return;
+  var now=new Date();
+  var probe=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),14,0));
+  var part=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Prague',timeZoneName:'shortOffset'}).formatToParts(probe).filter(function(p){return p.type==='timeZoneName'})[0].value;
+  var m=/GMT([+-])(\d{1,2})(?::(\d{2}))?/.exec(part);
+  var off=m?(m[1]==='-'?-1:1)*(parseInt(m[2],10)*60+(m[3]?parseInt(m[3],10):0)):60;
+  var utc=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),15,0)-off*60000);
+  var t=new Intl.DateTimeFormat('es',{hour:'2-digit',minute:'2-digit',hour12:false}).format(utc);
+  var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');
+  el.textContent='En tu hora'+(tz?' ('+tz+')':'')+': '+t;
+  el.hidden=false;
+}catch(e){}})();
+</script>
+</body>
+</html>
