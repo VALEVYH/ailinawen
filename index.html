@@ -139,6 +139,10 @@ h3{font-family:var(--display);font-weight:400;margin:0}
 .quote.long blockquote p{margin:0 0 .85rem}
 .quote.long blockquote p:last-child{margin-bottom:0}
 .quote .from{margin:0 0 .6rem;font-size:.875rem;font-weight:700;color:var(--eyebrow)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:2rem;align-items:start}
+.about-grid .creds{margin-bottom:0}
+.about-photo{margin:0;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;overflow:hidden;border:1px solid var(--deco);box-shadow:0 0 60px -10px var(--glow)}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .quote.has-photo{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);padding:0;overflow:hidden}
 .has-photo .lili-photo{position:relative;margin:0;border-right:1px solid var(--deco);min-height:100%}
 .has-photo .lili-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 42%}
@@ -165,6 +169,8 @@ h3{font-family:var(--display);font-weight:400;margin:0}
   .offer{grid-template-columns:1fr;gap:1.5rem}
   .also,.quotes{grid-template-columns:1fr}
   .step{grid-template-columns:1fr;gap:.3rem}
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{max-width:250px;order:-1}
   .quote.has-photo{grid-template-columns:1fr}
   .has-photo .lili-photo{aspect-ratio:1/1;min-height:0;border-right:0;border-bottom:1px solid var(--deco)}
 }
@@ -271,6 +277,8 @@ h3{font-family:var(--display);font-weight:400;margin:0}
     <div class="rail">Sobre mí</div>
     <div class="content">
       <h2>Soy Valeria. Mi nombre espiritual es Ailin.</h2>
+      <div class="about-grid">
+        <div>
       <p>Recibí el nombre Ailin en una meditación en la arboleda sagrada del valle de Calamuchita, Argentina, donde conocí la filosofía ancestral de la comunidad comechingona. Soy miembro de la Orden de Bardos, Ovados y Druidas. Awen es la palabra druida para la inspiración sagrada. En cada sesión uno las dos tradiciones.</p>
       <p>Vivo en República Checa y atiendo online en español, con calidez, palabras simples y sin juicios.</p>
       <ul class="creds">
@@ -278,6 +286,9 @@ h3{font-family:var(--display);font-weight:400;margin:0}
         <li>Instructora de yoga certificada por la Federación Europea de Yoga</li>
         <li>Formada en el sistema Mankumara</li>
       </ul>
+        </div>
+        <figure class="about-photo"><img src="img/vale-stonehenge.webp" alt="Valeria sonriendo entre las piedras de Stonehenge, con corona de flores y chal" width="600" height="800" loading="lazy"></figure>
+      </div>
       <figure class="quote real teacher has-photo">
         <div class="lili-photo"><img src="img/vale-lili-horno-pozo.webp" alt="Valeria junto al fuego durante el cierre de un horno pozo, con Lili detrás sosteniendo su bastón" width="576" height="1280" loading="lazy"></div>
         <div class="lili-text"><p class="from">De su maestra</p><span>“</span><blockquote>Valeria, una alumna destacada, que rindió con honores por su capacidad, su perseverancia y, sobre todo, su conciencia y responsabilidad ante una metodología como Mankumara, que armoniza y regenera la energía vital. Gracias, Valeria, por tu compromiso y entrega.</blockquote><figcaption><strong><a href="https://www.instagram.com/yamharu.vgb/" target="_blank" rel="noopener">Lili</a></strong> · Curaca comechingona y creadora del sistema Mankumara</figcaption><a class="btn ghost small ig" href="https://www.instagram.com/yamharu.vgb/" target="_blank" rel="noopener">Ver a Lili en Instagram · @yamharu.vgb</a></div>
